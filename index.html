@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Saung Kenangan - Rasa Lama Cerita Baru | BISFEST 2026</title>
-  <meta name="description" content="Saung Kenangan: Mix Platter, Brownies Cup, dan Es Lumut + stiker. Hadir di BISFEST 2026, Rabu 2 Desember 2026, Universitas Pamulang Kampus Kota Serang." />
-  <link rel="icon" href="logo.png" />
+  <meta name="description" content="Saung Kenangan: Mix Platter, Brownies Cup, dan Es Lumut + stiker. Hadir di BISFEST 2026, Sabtu 5 Desember 2026, Universitas Pamulang Kampus Kota Serang." />
+  <link rel="icon" href="images/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -22,7 +22,7 @@
       --tinta: #2a1b12;
       --font-judul: "Young Serif", Georgia, "Times New Roman", serif;
       --font-isi: "Nunito Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-      --grain: url("data:svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -210,6 +210,44 @@
     .kerumunan { margin-top: 72px; }
     .kerumunan .ilus { max-width: 760px; margin-inline: auto; }
 
+    .ringkasan { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin: -24px 0 40px; }
+    .ringkasan[hidden] { display: none; }
+    .ringkasan .rata { font-family: var(--font-judul); font-size: 3rem; line-height: 1; color: var(--kuning); }
+    .ringkasan .bintang { font-size: 1.4rem; }
+    .ringkasan #jumlah-rating { color: rgba(241, 230, 207, .8); }
+    .ulasan-kosong { color: rgba(241, 230, 207, .8); text-align: center; }
+    .ulasan-kartu.baru { animation: muncul .6s both; }
+    @keyframes muncul { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+    /* ---------- Form rating ---------- */
+    .ulasan-form { max-width: 640px; margin: 64px auto 0; background: #fffdf7; color: var(--tinta); border: 2px solid var(--hijau); border-radius: 18px; padding: 32px; display: grid; gap: 18px; box-shadow: 6px 6px 0 var(--kuning); }
+    .ulasan-form h3 { font-size: 1.6rem; }
+    .ulasan-form > p { margin-top: -8px; color: rgba(42, 27, 18, .78); }
+    .bintang-input { border: 0; padding: 0; margin: 0; display: flex; flex-direction: row-reverse; justify-content: flex-end; gap: 4px; }
+    .bintang-input input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .bintang-input label { margin: 0; font-size: 2.2rem; line-height: 1; color: rgba(61, 35, 20, .25); cursor: pointer; transition: color .15s, transform .15s; }
+    .bintang-input label:hover, .bintang-input label:hover ~ label, .bintang-input input:checked ~ label { color: var(--kuning); }
+    .bintang-input label:hover { transform: scale(1.15); }
+    .bintang-input input:focus-visible + label { outline: 3px solid var(--kuning); outline-offset: 2px; border-radius: 4px; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .jebakan { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+    .sukses { color: var(--hijau); font-weight: 700; font-size: .95rem; min-height: 1.4em; }
+
+    /* ---------- Efek mengkilap pada kotak ---------- */
+    .foto, .qris-kartu, form.kartu, .ulasan-form { position: relative; }
+    .ulasan-kartu::after, .foto::after, .qris-kartu::after, form.kartu::after, .ulasan-form::after {
+      content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+      background:
+        linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, .75) 50%, transparent 60%) 150% 0 / 250% 100% no-repeat,
+        linear-gradient(160deg, rgba(255, 255, 255, .5), rgba(255, 255, 255, 0) 36%);
+      animation: kilap 6s ease-in-out infinite;
+    }
+    .ulasan-kartu:nth-child(2n)::after, .menu-baris:nth-child(2n) .foto::after { animation-delay: -2s; }
+    .ulasan-kartu:nth-child(3n)::after, .menu-baris:nth-child(3n) .foto::after { animation-delay: -4s; }
+    form.kartu::after { animation-delay: -1s; }
+    .ulasan-kartu:hover::after, .foto:hover::after, .qris-kartu:hover::after, form.kartu:hover::after, .ulasan-form:hover::after { animation-duration: 1.6s; }
+    @keyframes kilap { 0%, 55% { background-position: 150% 0, 0 0; } 100% { background-position: -50% 0, 0 0; } }
+
     /* ---------- Cara pesan ---------- */
     #cara-pesan { background: radial-gradient(700px 320px at 100% 0, rgba(217, 164, 65, .20), transparent 70%), radial-gradient(600px 300px at 0 100%, rgba(31, 58, 45, .08), transparent 70%), var(--kertas); }
     .langkah { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; counter-reset: langkah; }
@@ -217,10 +255,6 @@
     .langkah li::before { content: counter(langkah); font-family: var(--font-judul); font-size: 2.4rem; color: var(--coklat); display: block; line-height: 1; margin-bottom: 10px; }
     .langkah b { display: block; font-size: 1.05rem; }
     .langkah span { display: block; margin-top: 4px; font-size: .95rem; color: rgba(42, 27, 18, .78); }
-    .alur-kartu { margin-top: 64px; background: #fffdf7; border: 2px solid var(--hijau); border-radius: 18px; padding: 28px; }
-    .alur-kartu h3 { font-size: 1.5rem; margin-bottom: 4px; }
-    .alur-kartu > p { color: rgba(42, 27, 18, .78); margin-bottom: 20px; }
-    .alur-kartu img { width: 100%; height: auto; }
 
     /* ---------- Tim ---------- */
     .tim {
@@ -304,6 +338,8 @@
       html { scroll-behavior: auto; }
       .hero-logo img, .hero-logo::before, .hero-efek span, .hero-efek i, .bob { animation: none; }
       .js .reveal { opacity: 1; translate: 0 0; transition: none; }
+      .ulasan-kartu.baru { animation: none; }
+      .ulasan-kartu::after, .foto::after, .qris-kartu::after, form.kartu::after, .ulasan-form::after { animation: none; }
     }
   </style>
 </head>
@@ -353,7 +389,7 @@
   <header class="nav">
     <div class="wrap">
       <a href="#atas" class="nav-brand">
-        <img src="logo.png" alt="" />
+        <img src="images/logo.png" alt="" />
         Saung Kenangan
       </a>
       <nav class="nav-links" aria-label="Menu utama">
@@ -392,7 +428,7 @@
           </div>
         </div>
         <div class="hero-logo">
-          <img src="logo.png" alt="Logo Saung Kenangan: saung bambu dengan Es Lumut, Mix Platter, dan Brownies" />
+          <img src="images/logo.png" alt="Logo Saung Kenangan: saung bambu dengan Es Lumut, Mix Platter, dan Brownies" />
         </div>
       </div>
       <svg class="gelombang" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60V30C240 0 480 0 720 25S1200 55 1440 20V60Z" fill="#d9a441" /></svg>
@@ -403,7 +439,7 @@
       <div class="wrap">
         <div class="acara-item">
           <div class="acara-label">Tanggal</div>
-          <div class="acara-isi">Rabu, 2 Desember 2026</div>
+          <div class="acara-isi">Sabtu, 5 Desember 2026</div>
         </div>
         <div class="acara-item">
           <div class="acara-label">Acara</div>
@@ -503,7 +539,7 @@
 
         <div class="menu-daftar">
           <article class="menu-baris reveal">
-            <div class="foto"><img src="mix-platter.jpg" alt="Mix Platter: ayam crispy dan kentang goreng dalam box paper" loading="lazy" /></div>
+            <div class="foto"><img src="images/mix-platter.jpg" alt="Mix Platter: ayam crispy dan kentang goreng dalam box paper" loading="lazy" /></div>
             <div class="menu-teks">
               <div class="menu-harga-baris">
                 <h3>Mix Platter</h3>
@@ -516,7 +552,7 @@
           </article>
 
           <article class="menu-baris reveal">
-            <div class="foto"><img src="brownies-cup.jpg" alt="Brownies Cup dalam cup aluminium foil dengan topping coklat" loading="lazy" /></div>
+            <div class="foto"><img src="images/brownies-cup.jpg" alt="Brownies Cup dalam cup aluminium foil dengan topping coklat" loading="lazy" /></div>
             <div class="menu-teks">
               <div class="menu-harga-baris">
                 <h3>Brownies Cup</h3>
@@ -529,7 +565,7 @@
           </article>
 
           <article class="menu-baris reveal">
-            <div class="foto"><img src="es-lumut.jpg" alt="Es Lumut dalam botol kaca dengan sedotan besar" loading="lazy" /></div>
+            <div class="foto"><img src="images/es-lumut.jpg" alt="Es Lumut dalam botol kaca dengan sedotan besar" loading="lazy" /></div>
             <div class="menu-teks">
               <div class="menu-harga-baris">
                 <h3>Es Lumut + Stiker</h3>
@@ -552,39 +588,51 @@
           <p>Kesan pertama dari para pencicip Saung Kenangan.</p>
         </div>
 
-        <!-- PENTING: isi ulasan di bawah ini masih contoh. Ganti dengan komentar asli dari orang yang benar-benar sudah mencoba sebelum website dipublikasikan. -->
-        <div class="ulasan-daftar">
-          <figure class="ulasan-kartu reveal">
-            <div class="bintang" role="img" aria-label="Bintang 5 dari 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-            <blockquote>Ayamnya crispy di luar, dalamnya masih juicy. Saus BBQ-nya pas, tidak kemanisan. Porsinya cukup buat ganjal perut sebelum kelas siang.</blockquote>
-            <figcaption><b>A. R.</b><span>Mix Platter &middot; Mahasiswa</span></figcaption>
-          </figure>
-          <figure class="ulasan-kartu reveal">
-            <div class="bintang" role="img" aria-label="Bintang 5 dari 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-            <blockquote>Brownies-nya lembut, kejunya terasa tapi tidak bikin enek. Delapan ribu dapat segini, jelas worth it.</blockquote>
-            <figcaption><b>S. N.</b><span>Brownies Cup &middot; Mahasiswa</span></figcaption>
-          </figure>
-          <figure class="ulasan-kartu reveal">
-            <div class="bintang" role="img" aria-label="Bintang 5 dari 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-            <blockquote>Awalnya penasaran sama namanya, ternyata segar banget. Cocok diminum siang-siang pas bazar ramai. Stikernya lucu, langsung nempel di laptop.</blockquote>
-            <figcaption><b>D. P.</b><span>Es Lumut &middot; Mahasiswa</span></figcaption>
-          </figure>
-          <figure class="ulasan-kartu reveal">
-            <div class="bintang" role="img" aria-label="Bintang 4 dari 5">&#9733;&#9733;&#9733;&#9733;<span style="opacity:.3">&#9733;</span></div>
-            <blockquote>Saus pedasnya nendang tapi masih enak dinikmati. Kentangnya renyah, dan box-nya praktis dibawa jalan keliling bazar.</blockquote>
-            <figcaption><b>M. F.</b><span>Mix Platter pedas &middot; Mahasiswa</span></figcaption>
-          </figure>
-          <figure class="ulasan-kartu reveal">
-            <div class="bintang" role="img" aria-label="Bintang 5 dari 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-            <blockquote>Antreannya cepat, dari pesan sampai jadi tidak sampai lima menit. Pra-order lewat WhatsApp juga gampang.</blockquote>
-            <figcaption><b>T. W.</b><span>Pelayanan &middot; Mahasiswa</span></figcaption>
-          </figure>
-          <figure class="ulasan-kartu reveal">
-            <div class="bintang" role="img" aria-label="Bintang 5 dari 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-            <blockquote>Brownies Cup sama Es Lumut itu kombinasi terbaik. Manis, dingin, dan harganya ramah di kantong mahasiswa.</blockquote>
-            <figcaption><b>N. K.</b><span>Brownies + Es Lumut &middot; Mahasiswa</span></figcaption>
-          </figure>
+        <div class="ringkasan reveal" id="ringkasan" hidden>
+          <span class="rata" id="rata">0</span>
+          <span class="bintang" id="rata-bintang" aria-hidden="true"></span>
+          <span id="jumlah-rating"></span>
         </div>
+
+        <!-- Kartu ulasan diisi otomatis dari sheet Rating di Google Sheets -->
+        <div class="ulasan-daftar" id="ulasan-daftar"></div>
+        <p class="ulasan-kosong" id="ulasan-kosong">Belum ada ulasan. Jadilah yang pertama kasih rating di bawah ya!</p>
+
+        <!-- Form rating -->
+        <form id="form-rating" class="ulasan-form reveal" novalidate>
+          <h3>Sudah nyicip? Beri rating ya.</h3>
+          <p>Rating dan komentar kamu membantu kami jadi lebih baik.</p>
+          <div class="field">
+            <span class="label" id="label-bintang">Rating</span>
+            <fieldset class="bintang-input" aria-labelledby="label-bintang">
+              <input type="radio" id="b5" name="bintang" value="5" /><label for="b5" title="5 bintang"><span aria-hidden="true">&#9733;</span><span class="sr">5 bintang</span></label>
+              <input type="radio" id="b4" name="bintang" value="4" /><label for="b4" title="4 bintang"><span aria-hidden="true">&#9733;</span><span class="sr">4 bintang</span></label>
+              <input type="radio" id="b3" name="bintang" value="3" /><label for="b3" title="3 bintang"><span aria-hidden="true">&#9733;</span><span class="sr">3 bintang</span></label>
+              <input type="radio" id="b2" name="bintang" value="2" /><label for="b2" title="2 bintang"><span aria-hidden="true">&#9733;</span><span class="sr">2 bintang</span></label>
+              <input type="radio" id="b1" name="bintang" value="1" /><label for="b1" title="1 bintang"><span aria-hidden="true">&#9733;</span><span class="sr">1 bintang</span></label>
+            </fieldset>
+          </div>
+          <div class="field">
+            <label for="rating-menu">Menu yang kamu coba</label>
+            <select id="rating-menu" name="menu">
+              <option>Mix Platter</option>
+              <option>Brownies Cup</option>
+              <option>Es Lumut + Stiker</option>
+              <option>Semuanya</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="rating-nama">Nama (boleh dikosongkan)</label>
+            <input type="text" id="rating-nama" name="nama" autocomplete="name" maxlength="60" placeholder="Nama atau inisial" />
+          </div>
+          <div class="field">
+            <label for="rating-komentar">Komentar</label>
+            <textarea id="rating-komentar" name="komentar" maxlength="500" placeholder="Ceritakan pengalaman kamu"></textarea>
+          </div>
+          <input type="text" name="website" class="jebakan" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <div id="status-rating" role="status" aria-live="polite" class="sukses"></div>
+          <button type="submit" class="btn btn-wa">Kirim rating</button>
+        </form>
 
         <!-- Ilustrasi kerumunan pembeli -->
         <div class="kerumunan reveal">
@@ -632,11 +680,6 @@
           <li class="reveal"><b>Terima pesanan</b><span>Dapat stiker kalau beli Es Lumut.</span></li>
         </ol>
 
-        <div class="alur-kartu reveal">
-          <h3>Dari dapur ke stan</h3>
-          <p>Begini alur persiapan kami sebelum makanan sampai ke kamu.</p>
-          <img src="alur-operasional.png" alt="Diagram alur: persiapan bahan, marinasi ayam dan brownies di rumah Zaky, penyimpanan sementara, transportasi ke lokasi bazar, produksi dan penyajian di stan, pelayanan pelanggan, pencatatan penjualan" loading="lazy" />
-        </div>
       </div>
     </section>
 
@@ -668,7 +711,7 @@
           <h2 class="reveal">Pra-order lewat WhatsApp.</h2>
           <p>Isi form di samping, lalu WhatsApp akan terbuka dengan pesan yang sudah tersusun. Kamu tinggal tekan kirim.</p>
           <ul>
-            <li>Ambil pesanan di stan pada 2 Desember 2026.</li>
+            <li>Ambil pesanan di stan pada 5 Desember 2026.</li>
             <li>Bayar saat ambil, tunai atau QRIS.</li>
             <li>Pesanan baru dianggap masuk setelah pesan WhatsApp terkirim.</li>
           </ul>
@@ -676,8 +719,8 @@
           <div class="qris-kartu reveal">
             <h3>Bayar pakai QRIS</h3>
             <p>Scan kode ini saat mengambil pesanan, atau bayar tunai di stan.</p>
-            <a href="qris.jpeg" target="_blank" rel="noopener"><img src="qris.jpeg" alt="Kode QRIS untuk pembayaran di stan Saung Kenangan" width="874" height="1240" loading="lazy" /></a>
-            <a class="btn btn-hijau btn-kecil" href="qris.jpeg" download="QRIS-Saung-Kenangan.png">Unduh QRIS</a>
+            <a href="images/qris.png" target="_blank" rel="noopener"><img src="images/qris.png" alt="Kode QRIS untuk pembayaran di stan Saung Kenangan" width="874" height="1240" loading="lazy" /></a>
+            <a class="btn btn-hijau btn-kecil" href="images/qris.png" download="QRIS-Saung-Kenangan.png">Unduh QRIS</a>
           </div>
         </div>
 
@@ -729,6 +772,7 @@
             <textarea id="catatan" name="catatan" placeholder="Contoh: diambil jam 11 siang"></textarea>
           </div>
 
+          <input type="text" name="website" class="jebakan" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <div class="total"><span>Total</span><span id="total">Rp 0</span></div>
           <div class="galat" id="galat" role="alert"></div>
           <button type="submit" class="btn btn-wa">Kirim pesanan ke WhatsApp</button>
@@ -740,7 +784,7 @@
 
   <footer>
     <div class="wrap">
-      <img src="logo.png" alt="" />
+      <img src="images/logo.png" alt="" />
       <div>
         <div class="foot-judul">Saung Kenangan</div>
         <div class="foot-teks">Rasa Lama Cerita Baru</div>
@@ -755,6 +799,18 @@
   <script>
     // Ganti nomor di sini kalau perlu: awali 62, tanpa +, tanpa 0 di depan.
     const NOMOR_WA = '6283198135992';
+
+    // Tempel URL Web App Google Apps Script di sini (lihat panduan). Kosong = data tidak dikirim ke Excel/Sheets.
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzFQ3zu7caY-mkyPVNJCpsXYZ3XGDKx9S0JH9qSAKsHuUTumD4wWbCBG1NljxvYEOFj/exec';
+
+    function kirimKeSheet(data) {
+      if (!SCRIPT_URL) return Promise.resolve(false);
+      return fetch(SCRIPT_URL, {
+        method: 'POST', mode: 'no-cors', keepalive: true,
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(data),
+      }).then(() => true).catch(() => false);
+    }
 
     // Efek muncul saat di-scroll
     (function () {
@@ -814,6 +870,10 @@
 
       if (!nama) { galat.textContent = 'Isi nama dulu ya.'; document.getElementById('nama').focus(); return; }
       if (dipesan.length === 0) { galat.textContent = 'Pilih minimal satu menu.'; return; }
+      if (e.target.querySelector('[name="website"]').value) return;
+
+      // Simpan otomatis ke Google Sheets (bisa diunduh sebagai Excel), lalu buka WhatsApp
+      kirimKeSheet({ jenis: 'pesanan', nama, saus, catatan, pesanan: dipesan.map((x) => ({ nama: x.nama, jumlah: x.jumlah })) });
 
       const baris = dipesan.map((x) => {
         const tambahan = x.nama === 'Mix Platter' ? ` (saus ${saus})` : '';
@@ -821,7 +881,7 @@
       });
 
       const teks =
-        `Halo Saung Kenangan, saya mau pra-order untuk BISFEST (Rabu, 2 Desember 2026).\n\n` +
+        `Halo Saung Kenangan, saya mau pra-order untuk BISFEST (Sabtu, 5 Desember 2026).\n\n` +
         `Nama: ${nama}\n` +
         `Pesanan:\n${baris.join('\n')}\n` +
         `Total: ${rupiah(hitung())}\n` +
@@ -829,6 +889,75 @@
         `\nTerima kasih!`;
 
       window.open(`https://wa.me/${NOMOR_WA}?text=${encodeURIComponent(teks)}`, '_blank');
+    });
+
+    // Ulasan otomatis dari Google Sheets
+    function elBintang(n) {
+      const d = document.createElement('div');
+      d.className = 'bintang';
+      d.setAttribute('role', 'img');
+      d.setAttribute('aria-label', 'Bintang ' + n + ' dari 5');
+      d.append('\u2605'.repeat(n));
+      if (n < 5) { const sisa = document.createElement('span'); sisa.style.opacity = '.3'; sisa.textContent = '\u2605'.repeat(5 - n); d.append(sisa); }
+      return d;
+    }
+    function kartuUlasan(u) {
+      const f = document.createElement('figure');
+      f.className = 'ulasan-kartu baru';
+      const q = document.createElement('blockquote'); q.textContent = u.komentar;
+      const cap = document.createElement('figcaption');
+      const b = document.createElement('b'); b.textContent = u.nama || 'Anonim';
+      const sp = document.createElement('span'); sp.textContent = u.menu || '';
+      cap.append(b, sp);
+      f.append(elBintang(Math.max(1, Math.min(5, Number(u.bintang) || 5))), q, cap);
+      return f;
+    }
+    async function muatUlasan() {
+      if (!SCRIPT_URL) return;
+      try {
+        const r = await fetch(SCRIPT_URL);
+        const d = await r.json();
+        if (!d || !d.ok) return;
+        if (d.jumlah > 0) {
+          document.getElementById('rata').textContent = String(d.rata).replace('.', ',');
+          document.getElementById('rata-bintang').textContent = '\u2605'.repeat(Math.round(d.rata));
+          document.getElementById('jumlah-rating').textContent = 'dari ' + d.jumlah + ' rating';
+          const rg = document.getElementById('ringkasan');
+          rg.hidden = false; rg.classList.add('in');
+        }
+        const daftar = document.getElementById('ulasan-daftar');
+        daftar.textContent = '';
+        document.getElementById('ulasan-kosong').hidden = !!(d.ulasan && d.ulasan.length);
+        (d.ulasan || []).forEach((u) => daftar.appendChild(kartuUlasan(u)));
+      } catch (err) { /* biarkan tampilan kosong */ }
+    }
+    muatUlasan();
+
+    // Form rating
+    const formRating = document.getElementById('form-rating');
+    formRating.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const status = document.getElementById('status-rating');
+      const bintang = formRating.querySelector('input[name="bintang"]:checked');
+      if (!bintang) { status.className = 'galat'; status.textContent = 'Pilih jumlah bintang dulu ya.'; return; }
+      if (formRating.querySelector('[name="website"]').value) return;
+      const btn = formRating.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      const ok = await kirimKeSheet({
+        jenis: 'rating',
+        bintang: Number(bintang.value),
+        menu: formRating.menu.value,
+        nama: formRating.nama.value.trim(),
+        komentar: formRating.komentar.value.trim(),
+      });
+      btn.disabled = false;
+      if (ok) {
+        status.className = 'sukses'; status.textContent = 'Terima kasih! Rating kamu sudah terkirim.';
+        formRating.reset();
+        setTimeout(muatUlasan, 1500);
+      } else {
+        status.className = 'galat'; status.textContent = 'Maaf, rating belum bisa dikirim. Coba lagi nanti.';
+      }
     });
   </script>
 </body>
